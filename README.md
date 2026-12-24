@@ -53,11 +53,30 @@ flowchart LR
 - O serviço entrega esses registros e recusa qualquer gravação.
 - A camada de dados guarda as mudanças do visitante na memória da aba e desloca as datas, para a demonstração estar sempre no mês atual.
 
+## Tecnologias
+
+| Camada | Usa |
+|---|---|
+| **Banco** | SQL em Cloudflare D1 (SQLite) |
+| **Serviço** | JavaScript em Cloudflare Workers, API HTTP com JSON |
+| **Telas** | HTML, CSS e JavaScript, sem framework |
+| **Dados e testes** | Python para gerar a base; `node:test` e GitHub Actions para conferir |
+
+## Consultas em SQL
+
+Seis perguntas do dia a dia respondidas em [`banco/consultas.sql`](banco/consultas.sql), com `JOIN`, CTE e funções de janela. O modelo, as decisões e as medições estão em [`docs/banco.md`](docs/banco.md).
+
+```
+python3 banco/gerar.py
+python3 banco/consultar.py nps_por_mes
+```
+
 ## O que há neste repositório
 
 | Pasta | Conteúdo |
 |---|---|
-| `banco/` | Esquema e gerador da base fictícia |
+| `banco/` | Esquema, gerador da base fictícia e consultas de análise |
+| `docs/` | Documentação do banco: modelo, decisões, medições e limites |
 | `api/` | Serviço que lê o banco e protege as respostas |
 | `navegador/` | Consultas, histórico, conversa em tempo real e deslocamento das datas |
 | `fluxos/` | Dois processos de exemplo |
@@ -74,7 +93,7 @@ npm test
 
 Precisa de Python 3 e Node 22.13 ou mais novo. Não instala nada.
 
-Os testes comparam o que sai do banco com o que foi gerado, tentam gravar por todos os métodos, pedem módulos que não existem, percorrem cada fluxo até o desfecho e conferem que nenhum e-mail ou telefone poderia ser de alguém.
+Os testes comparam o que sai do banco com o que foi gerado, tentam gravar por todos os métodos, pedem módulos que não existem, refazem em JavaScript a conta de cada consulta SQL, percorrem cada fluxo até o desfecho e conferem que nenhum e-mail ou telefone poderia ser de alguém.
 
 ## Decisões
 
